@@ -4,15 +4,26 @@
   "title": "repoplone repository.toml (spec 1)",
   "description": "Specification 1 of the repository.toml file read by repoplone. A file without a spec_version key is a spec 1 file. Packages are declared as single [backend.package] and [frontend.package] tables. This schema is deliberately permissive: it describes files that repoplone already accepts, so unknown keys pass rather than failing a repository that works today.",
   "type": "object",
-  "required": ["repository"],
+  "required": [
+    "repository"
+  ],
   "properties": {
     "spec_version": {
       "description": "Version of the repository.toml specification. Absent or \"1\" selects spec 1.",
-      "enum": ["1", "1.0"]
+      "enum": [
+        "1",
+        "1.0"
+      ]
     },
-    "repository": { "$ref": "#/$defs/repository" },
-    "backend": { "$ref": "#/$defs/backendComponent" },
-    "frontend": { "$ref": "#/$defs/frontendComponent" },
+    "repository": {
+      "$ref": "#/$defs/repository"
+    },
+    "backend": {
+      "$ref": "#/$defs/backendComponent"
+    },
+    "frontend": {
+      "$ref": "#/$defs/frontendComponent"
+    },
     "package": false
   },
   "additionalProperties": true,
@@ -20,7 +31,9 @@
     "repository": {
       "type": "object",
       "description": "Repository-wide settings.",
-      "required": ["name"],
+      "required": [
+        "name"
+      ],
       "properties": {
         "name": {
           "description": "Name of the repository.",
@@ -42,13 +55,23 @@
         "compose": {
           "description": "Docker Compose files. A bare string is deprecated; use a list.",
           "oneOf": [
-            { "type": "string" },
-            { "type": "array", "items": { "type": "string" } }
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           ]
         },
         "version_format": {
           "description": "Versioning scheme used by the repository.",
-          "enum": ["semver", "calver"]
+          "enum": [
+            "semver",
+            "calver"
+          ]
         },
         "issues_url": {
           "description": "URL where issues are tracked. Derived from the git origin when unset.",
@@ -59,8 +82,12 @@
           "deprecated": true,
           "type": "boolean"
         },
-        "towncrier": { "$ref": "#/$defs/repositoryTowncrier" },
-        "release": { "$ref": "#/$defs/release" }
+        "towncrier": {
+          "$ref": "#/$defs/repositoryTowncrier"
+        },
+        "release": {
+          "$ref": "#/$defs/release"
+        }
       },
       "additionalProperties": true
     },
@@ -90,13 +117,18 @@
         "steps": {
           "description": "Ordered step ids. Each is a built-in id or a key of the registry table.",
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "uniqueItems": true
         },
         "registry": {
           "description": "User-defined steps, keyed by step id.",
           "type": "object",
-          "additionalProperties": { "$ref": "#/$defs/releaseRegistryEntry" }
+          "additionalProperties": {
+            "$ref": "#/$defs/releaseRegistryEntry"
+          }
         }
       },
       "additionalProperties": true
@@ -104,7 +136,9 @@
     "releaseRegistryEntry": {
       "type": "object",
       "description": "A user-defined release step bound to a built-in function.",
-      "required": ["function"],
+      "required": [
+        "function"
+      ],
       "properties": {
         "function": {
           "description": "Built-in step function this entry runs. release_python and release_node are the spec 2 names for release_backend and release_frontend, and are accepted here too.",
@@ -135,14 +169,24 @@
       "allOf": [
         {
           "if": {
-            "properties": { "function": { "const": "local_step" } },
-            "required": ["function"]
+            "properties": {
+              "function": {
+                "const": "local_step"
+              }
+            },
+            "required": [
+              "function"
+            ]
           },
           "then": {
-            "required": ["args"],
+            "required": [
+              "args"
+            ],
             "properties": {
               "args": {
-                "required": ["entrypoint"],
+                "required": [
+                  "entrypoint"
+                ],
                 "properties": {
                   "entrypoint": {
                     "description": "Importable callable, as module:callable.",
@@ -165,7 +209,9 @@
           "deprecated": true,
           "type": "string"
         },
-        "package": { "$ref": "#/$defs/backendPackage" }
+        "package": {
+          "$ref": "#/$defs/backendPackage"
+        }
       },
       "additionalProperties": true
     },
@@ -178,7 +224,9 @@
           "deprecated": true,
           "type": "string"
         },
-        "package": { "$ref": "#/$defs/frontendPackage" }
+        "package": {
+          "$ref": "#/$defs/frontendPackage"
+        }
       },
       "additionalProperties": true
     },
@@ -221,7 +269,11 @@
       "additionalProperties": true
     },
     "backendPackage": {
-      "allOf": [{ "$ref": "#/$defs/packageCommon" }],
+      "allOf": [
+        {
+          "$ref": "#/$defs/packageCommon"
+        }
+      ],
       "properties": {
         "python_version": {
           "description": "Base Python version. Read from the package classifiers when unset.",
@@ -230,17 +282,25 @@
         "python_versions": {
           "description": "Supported Python versions. Read from the package classifiers when unset.",
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
         "plone_versions": {
           "description": "Supported Plone versions. Read from the package classifiers when unset.",
           "type": "array",
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
     "frontendPackage": {
-      "allOf": [{ "$ref": "#/$defs/packageCommon" }]
+      "allOf": [
+        {
+          "$ref": "#/$defs/packageCommon"
+        }
+      ]
     }
   }
 }
