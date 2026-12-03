@@ -16,7 +16,7 @@ primary = true
 name = "acme.core"
 path = "backend"
 changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
+towncrier = { settings = "backend/pyproject.toml" }
 base_package = "Products.CMFPlone"
 publish = true
 
@@ -25,7 +25,7 @@ type = "python-plone"
 name = "acme.theme"
 path = "backend/sources/acme.theme"
 changelog = "backend/sources/acme.theme/CHANGELOG.md"
-towncrier_settings = "backend/sources/acme.theme/pyproject.toml"
+towncrier = { settings = "backend/sources/acme.theme/pyproject.toml" }
 publish = true
 
 [[package]]
@@ -34,7 +34,7 @@ primary = true
 name = "@acme/volto-core"
 path = "frontend/packages/volto-core"
 changelog = "frontend/packages/volto-core/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-core/towncrier.toml"
+towncrier = { settings = "frontend/packages/volto-core/towncrier.toml" }
 publish = true
 
 [[package]]
@@ -42,5 +42,5 @@ type = "node-volto"
 name = "@acme/volto-theme"
 path = "frontend/packages/volto-theme"
 changelog = "frontend/packages/volto-theme/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-theme/towncrier.toml"
+towncrier = { settings = "frontend/packages/volto-theme/towncrier.toml" }
 publish = true
