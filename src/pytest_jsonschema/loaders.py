@@ -4,13 +4,8 @@ from pathlib import Path
 from ruamel.yaml import YAML
 
 import json
-import sys
+import tomllib
 
-
-if sys.version_info >= (3, 12):
-    import tomllib
-else:
-    import tomli as tomllib
 
 yaml = YAML()
 

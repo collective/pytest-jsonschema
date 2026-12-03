@@ -106,7 +106,7 @@ def test_package_json_is_valid(schema_validate):
 | `file_type` | Extensions inferred | Parser |
 | --- | --- | --- |
 | `json` | `.json` | `json` (standard library) |
-| `toml` | `.toml` | `tomllib` (`tomli` below Python 3.12) |
+| `toml` | `.toml` | `tomllib` (standard library) |
 | `yaml` | `.yaml`, `.yml` | [`ruamel.yaml`](https://yaml.readthedocs.io/) |
 
 ## Available schemas
@@ -154,7 +154,7 @@ The bundled copies are refreshed with `make update-schemas`.
 
 ## Requirements
 
-- Python >= 3.10
+- Python >= 3.11
 - pytest >= 6.2.0
 
 ## Contributing
