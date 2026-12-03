@@ -1,0 +1,19 @@
+# Read by repoplone 2.x, which releases this repository: `make release`.
+# The package is published by .github/workflows/release.yml (trusted publishing),
+# so repoplone uploads nothing itself.
+spec_version = "2"
+
+[repository]
+name = "pytest-jsonschema"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+issues_url = "https://github.com/collective/pytest-jsonschema/issues"
+
+[[package]]
+type = "python"
+name = "pytest-jsonschema"
+path = "."
+code_path = "src/pytest_jsonschema"
+changelog = "CHANGELOG.md"
+publish = false
+towncrier.settings = "pyproject.toml"

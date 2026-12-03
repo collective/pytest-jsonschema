@@ -22,6 +22,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 WORKFLOWS = sorted(WORKFLOWS_DIR.glob("*.yml")) if WORKFLOWS_DIR.is_dir() else []
+REPOSITORY_TOML = REPO_ROOT / "repository.toml"
 
 
 def test_workflows_are_discovered():
@@ -33,6 +34,11 @@ def test_pyproject_is_valid(schema_validate_file):
     """The project's own pyproject.toml validates against the pyproject schema."""
     path = REPO_ROOT / "pyproject.toml"
     assert schema_validate_file(path=path, schema_name="pyproject")
+
+
+def test_repository_toml_is_valid(schema_validate_file):
+    """The repository.toml that repoplone reads validates against repository-v2."""
+    assert schema_validate_file(path=REPOSITORY_TOML, schema_name="repository-v2")
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
