@@ -1,0 +1,1 @@
+Publishes the package to PyPI from a GitHub Actions workflow with Trusted Publishing, instead of from a maintainer's machine. @ericof
