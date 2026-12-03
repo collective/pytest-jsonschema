@@ -8,6 +8,29 @@
 
 <!-- towncrier release notes start -->
 
+## 1.2.0 (2026-12-03)
+
+
+### Breaking changes:
+
+- Dropped support for Python 3.10. The package now requires Python 3.11 or later. @ericof [#21](https://github.com/collective/pytest-jsonschema/issues/21)
+
+
+### New features:
+
+- Declared support for Python 3.15 and made its CI matrix entry blocking. @ericof [#22](https://github.com/collective/pytest-jsonschema/issues/22)
+
+
+### Bug fixes:
+
+- Refreshed the bundled `repository-v1` and `repository-v2` schemas from upstream in [repoplone](https://github.com/plone/repoplone), so they match the files repoplone reads. In `repository-v2`, a package's `towncrier_settings` key is replaced by a `towncrier` table with a `settings` key. @ericof [#20](https://github.com/collective/pytest-jsonschema/issues/20)
+
+
+### Internal:
+
+- Moved the release process to repoplone 2.x, which reads the new repository.toml. @ericof [#23](https://github.com/collective/pytest-jsonschema/issues/23)
+- Publishes the package to PyPI from a GitHub Actions workflow with Trusted Publishing, instead of from a maintainer's machine. @ericof [#24](https://github.com/collective/pytest-jsonschema/issues/24)
+
 ## 1.1.0 (2026-09-16)
 
 

@@ -1,1 +1,0 @@
-Refreshed the bundled `repository-v1` and `repository-v2` schemas from upstream in [repoplone](https://github.com/plone/repoplone), so they match the files repoplone reads. In `repository-v2`, a package's `towncrier_settings` key is replaced by a `towncrier` table with a `settings` key. @ericof
