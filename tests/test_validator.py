@@ -23,6 +23,10 @@ import pytest
         ["invalid/repository-v1.toml", "repository-v1", False],
         ["invalid/repository-v2.toml", "repository-v2", False],
         ["invalid/tsconfig.json", "tsconfig", False],
+        ["valid/repository-v2-publishing.toml", "repository-v2", True],
+        ["invalid/repository-v2-publishing-mode.toml", "repository-v2", False],
+        ["invalid/repository-v2-publishing-index.toml", "repository-v2", False],
+        ["invalid/repository-v2-publish-and-publishing.toml", "repository-v2", False],
     ],
 )
 def test_validate(

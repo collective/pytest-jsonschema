@@ -1,0 +1,18 @@
+# `publishing.index` must be an http or https URL, so "ftp" is an error.
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+
+[[package]]
+type = "python-plone"
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+
+[package.publishing]
+mode = "local"
+index = "ftp://pypi.example.com/legacy/"
