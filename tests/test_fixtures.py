@@ -115,3 +115,73 @@ def test_schema_validate(pytester, resources_folder, base_path, schema_name, exp
     )
     result = pytester.runpytest()
     result.assert_outcomes(passed=1)
+
+
+SUPPORTED_FILE_TYPES = "json, toml, yaml"
+
+
+@pytest.mark.parametrize(
+    "file_type,expected_message",
+    [
+        [
+            "xml",
+            f"Unsupported file_type 'xml'; supported values are: {SUPPORTED_FILE_TYPES}",
+        ],
+        [
+            "",
+            f"Unsupported file_type ''; supported values are: {SUPPORTED_FILE_TYPES}",
+        ],
+    ],
+)
+def test_schema_validate_string_unsupported_file_type(
+    pytester, file_type, expected_message
+):
+    pytester.makepyfile(
+        f"""
+        import pytest
+
+
+        def test_schema_validate_string(schema_validate_string):
+
+            with pytest.raises(ValueError) as excinfo:
+                schema_validate_string(data="{{}}", schema_name="package", file_type="{file_type}")
+            assert str(excinfo.value) == {expected_message!r}
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(passed=1)
+
+
+def test_schema_validate_string_without_file_type(pytester):
+    pytester.makepyfile(
+        f"""
+        import pytest
+
+
+        def test_schema_validate_string(schema_validate_string):
+
+            with pytest.raises(ValueError) as excinfo:
+                schema_validate_string(data="{{}}", schema_name="package")
+            assert str(excinfo.value) == {f"Unsupported file_type ''; supported values are: {SUPPORTED_FILE_TYPES}"!r}
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(passed=1)
+
+
+def test_schema_validate_file_unsupported_extension(pytester):
+    pytester.makefile(".txt", data='{"name": "pytest-jsonschema"}')
+    pytester.makepyfile(
+        f"""
+        import pytest
+
+
+        def test_schema_validate_file(schema_validate_file):
+
+            with pytest.raises(ValueError) as excinfo:
+                schema_validate_file(path="data.txt", schema_name="package")
+            assert str(excinfo.value) == {f"Unsupported file_type ''; supported values are: {SUPPORTED_FILE_TYPES}"!r}
+        """
+    )
+    result = pytester.runpytest()
+    result.assert_outcomes(passed=1)

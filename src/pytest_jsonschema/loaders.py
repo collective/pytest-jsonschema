@@ -40,6 +40,17 @@ def data_from_file(path: types.StrPath, file_type: str = "") -> dict | list:
 
 
 def data_from_string(data: str, file_type: str) -> dict:
-    """Load data from string."""
+    """Load data from string.
+
+    :param data: The serialized document.
+    :param file_type: One of the supported file types, such as ``json``.
+    :returns: The parsed document.
+    :raises ValueError: If ``file_type`` is not a supported file type.
+    """
     loader = _LOADERS.get(file_type)
-    return loader(data) if loader else {}
+    if loader is None:
+        supported = ", ".join(sorted(_LOADERS))
+        raise ValueError(
+            f"Unsupported file_type {file_type!r}; supported values are: {supported}"
+        )
+    return loader(data)

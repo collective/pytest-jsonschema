@@ -80,10 +80,12 @@ def test_package_json_is_valid(schema_validate_string):
     assert schema_validate_string(data=data, schema_name="package", file_type="json")
 ```
 
-> [!WARNING]
-> If `file_type` is omitted or is not one of the supported values, the string is
-> parsed as an empty document rather than raising, and validation will most
-> likely return `True`. Always pass `file_type` to this fixture.
+If `file_type` is omitted or is not one of the supported values, the fixture raises
+`ValueError`, naming the `file_type` it received and listing the supported ones.
+It never validates an empty document in its place. `schema_validate_file` raises the
+same error only when neither `file_type` nor the file's extension maps to a supported
+file type; an explicit `file_type` takes precedence over the extension when it is
+supported.
 
 ### `schema_validate`
 
