@@ -21,6 +21,10 @@ import pytest
         ["invalid/repository-v1.toml", "repository-v1", False],
         ["invalid/repository-v2.toml", "repository-v2", False],
         ["invalid/tsconfig.json", "tsconfig", False],
+        ["valid/repository-v2-publishing.toml", "repository-v2", True],
+        ["invalid/repository-v2-publishing-mode.toml", "repository-v2", False],
+        ["invalid/repository-v2-publishing-index.toml", "repository-v2", False],
+        ["invalid/repository-v2-publish-and-publishing.toml", "repository-v2", False],
     ],
 )
 def test_schema_validate_file(
@@ -57,6 +61,15 @@ def test_schema_validate_file(
         ["invalid/repository-v1.toml", "repository-v1", "toml", False],
         ["invalid/repository-v2.toml", "repository-v2", "toml", False],
         ["invalid/tsconfig.json", "tsconfig", "json", False],
+        ["valid/repository-v2-publishing.toml", "repository-v2", "toml", True],
+        ["invalid/repository-v2-publishing-mode.toml", "repository-v2", "toml", False],
+        ["invalid/repository-v2-publishing-index.toml", "repository-v2", "toml", False],
+        [
+            "invalid/repository-v2-publish-and-publishing.toml",
+            "repository-v2",
+            "toml",
+            False,
+        ],
     ],
 )
 def test_schema_validate_string(
@@ -98,6 +111,10 @@ def test_schema_validate_string(
         ["valid/repository-v2-simple.toml", "repository-v2", True],
         ["valid/repository-v2-complete.toml", "repository-v2", True],
         ["valid/tsconfig.json", "tsconfig", True],
+        ["valid/repository-v2-publishing.toml", "repository-v2", True],
+        ["invalid/repository-v2-publishing-mode.toml", "repository-v2", False],
+        ["invalid/repository-v2-publishing-index.toml", "repository-v2", False],
+        ["invalid/repository-v2-publish-and-publishing.toml", "repository-v2", False],
     ],
 )
 def test_schema_validate(pytester, resources_folder, base_path, schema_name, expected):

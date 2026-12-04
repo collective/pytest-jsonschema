@@ -1,0 +1,17 @@
+# `publishing.mode` only accepts local, trusted and none, so "manual" is an error.
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+
+[[package]]
+type = "python-plone"
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+
+[package.publishing]
+mode = "manual"

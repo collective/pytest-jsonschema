@@ -4,34 +4,22 @@
   "title": "repoplone repository.toml (spec 2)",
   "description": "Specification 2 of the repository.toml file read by repoplone. Selected by spec_version = \"2\". Packages are declared as a flat [[package]] array, each entry carrying a type. The [backend] and [frontend] component tables are gone, as are the keys spec 1 deprecated. Run `repoplone settings migrate` to convert a spec 1 file.",
   "type": "object",
-  "required": [
-    "spec_version",
-    "repository"
-  ],
+  "required": ["spec_version", "repository"],
   "properties": {
     "spec_version": {
       "description": "Version of the repository.toml specification, as a string. Write \"2\", not 2.",
-      "enum": [
-        "2",
-        "2.0"
-      ]
+      "enum": ["2", "2.0"]
     },
-    "repository": {
-      "$ref": "#/$defs/repository"
-    },
+    "repository": { "$ref": "#/$defs/repository" },
     "package": {
       "description": "Every package the repository releases, in document order.",
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/package"
-      }
+      "items": { "$ref": "#/$defs/package" }
     },
     "component": {
       "description": "The apps the packages are developed in. Optional: without it, repoplone derives a backend and a frontend component from the primary package of each family.",
       "type": "array",
-      "items": {
-        "$ref": "#/$defs/component"
-      }
+      "items": { "$ref": "#/$defs/component" }
     },
     "backend": false,
     "frontend": false
@@ -41,11 +29,7 @@
     "component": {
       "type": "object",
       "description": "A place where packages are installed and run: a development app with its own base package, lockfile and make <name>-install target.",
-      "required": [
-        "name",
-        "type",
-        "path"
-      ],
+      "required": ["name", "type", "path"],
       "properties": {
         "name": {
           "description": "Component name. It is also the make target prefix (<name>-install) and the container image name suffix.",
@@ -54,13 +38,7 @@
         },
         "type": {
           "description": "Kind of app, one of the package types. It decides the default base package and where its version is read from.",
-          "enum": [
-            "python-plone",
-            "python",
-            "node-volto",
-            "node-aurora",
-            "node"
-          ]
+          "enum": ["python-plone", "python", "node-volto", "node-aurora", "node"]
         },
         "path": {
           "description": "Path to the app, relative to the repository root.",
@@ -88,58 +66,27 @@
         {
           "$comment": "Only an app built on an ecosystem has a base package.",
           "if": {
-            "required": [
-              "type"
-            ],
-            "properties": {
-              "type": {
-                "enum": [
-                  "python",
-                  "node"
-                ]
-              }
-            }
+            "required": ["type"],
+            "properties": { "type": { "enum": ["python", "node"] } }
           },
-          "then": {
-            "not": {
-              "required": [
-                "base_package"
-              ]
-            }
-          }
+          "then": { "not": { "required": ["base_package"] } }
         },
         {
           "$comment": "Only a python app reads its base package version from a file.",
           "if": {
-            "required": [
-              "type"
-            ],
+            "required": ["type"],
             "properties": {
-              "type": {
-                "enum": [
-                  "node-volto",
-                  "node-aurora",
-                  "node"
-                ]
-              }
+              "type": { "enum": ["node-volto", "node-aurora", "node"] }
             }
           },
-          "then": {
-            "not": {
-              "required": [
-                "base_package_version_file"
-              ]
-            }
-          }
+          "then": { "not": { "required": ["base_package_version_file"] } }
         }
       ]
     },
     "repository": {
       "type": "object",
       "description": "Repository-wide settings.",
-      "required": [
-        "name"
-      ],
+      "required": ["name"],
       "properties": {
         "name": {
           "description": "Name of the repository.",
@@ -161,16 +108,11 @@
         "compose": {
           "description": "Docker Compose files. Spec 2 requires a list.",
           "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "items": { "type": "string" }
         },
         "version_format": {
           "description": "Versioning scheme used by the repository.",
-          "enum": [
-            "semver",
-            "calver"
-          ]
+          "enum": ["semver", "calver"]
         },
         "issues_url": {
           "description": "URL where issues are tracked. Derived from the git origin when unset.",
@@ -181,9 +123,7 @@
           "$ref": "#/$defs/towncrier",
           "description": "Repository-level news fragments. Present means enabled: settings defaults to towncrier.toml and section to \"Project\"."
         },
-        "release": {
-          "$ref": "#/$defs/release"
-        }
+        "release": { "$ref": "#/$defs/release" }
       },
       "additionalProperties": true
     },
@@ -214,21 +154,14 @@
           "items": {
             "type": "string",
             "minLength": 1,
-            "not": {
-              "enum": [
-                "release_backend",
-                "release_frontend"
-              ]
-            }
+            "not": { "enum": ["release_backend", "release_frontend"] }
           },
           "uniqueItems": true
         },
         "registry": {
           "description": "User-defined steps, keyed by step id.",
           "type": "object",
-          "additionalProperties": {
-            "$ref": "#/$defs/releaseRegistryEntry"
-          }
+          "additionalProperties": { "$ref": "#/$defs/releaseRegistryEntry" }
         }
       },
       "additionalProperties": true
@@ -236,9 +169,7 @@
     "releaseRegistryEntry": {
       "type": "object",
       "description": "A user-defined release step bound to a built-in function.",
-      "required": [
-        "function"
-      ],
+      "required": ["function"],
       "properties": {
         "function": {
           "description": "Built-in step function this entry runs.",
@@ -267,24 +198,14 @@
       "allOf": [
         {
           "if": {
-            "properties": {
-              "function": {
-                "const": "local_step"
-              }
-            },
-            "required": [
-              "function"
-            ]
+            "properties": { "function": { "const": "local_step" } },
+            "required": ["function"]
           },
           "then": {
-            "required": [
-              "args"
-            ],
+            "required": ["args"],
             "properties": {
               "args": {
-                "required": [
-                  "entrypoint"
-                ],
+                "required": ["entrypoint"],
                 "properties": {
                   "entrypoint": {
                     "description": "Importable callable, as module:callable.",
@@ -298,15 +219,26 @@
         }
       ]
     },
+    "publishing": {
+      "type": "object",
+      "description": "Where and how the package is published. `local`: repoplone uploads it to `index`. `trusted`: a CI workflow publishes it with trusted publishing; repoplone bumps, tags and creates the release, uploads nothing, and skips the registry authentication check. `none`: never published.",
+      "properties": {
+        "mode": {
+          "description": "How the package is published. Defaults to `local`.",
+          "enum": ["local", "trusted", "none"]
+        },
+        "index": {
+          "description": "Registry URL. Defaults to the PyPI upload URL for Python packages and the npm registry for Node packages. With `local`, repoplone uploads there and checks authentication and existing versions against it; with `trusted`, the index is only reported.",
+          "type": "string",
+          "pattern": "^https?://"
+        }
+      },
+      "additionalProperties": false
+    },
     "package": {
       "type": "object",
       "description": "One package released from this repository. The language prefix of `type` decides how the package is built and published; the ecosystem suffix decides which extra keys apply.",
-      "required": [
-        "type",
-        "name",
-        "path",
-        "changelog"
-      ],
+      "required": ["type", "name", "path", "changelog"],
       "properties": {
         "type": {
           "description": "Kind of package. `backend` and `frontend` are deprecated aliases for python-plone and node-volto, accepted so a hand-migrated file still loads; `repoplone settings migrate` writes the canonical names.",
@@ -346,16 +278,17 @@
         "components": {
           "description": "Names of the [[component]] entries this package is installed in. A package without it is released but installed by no component.",
           "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
+          "items": { "type": "string", "minLength": 1 },
           "minItems": 1,
           "uniqueItems": true
         },
         "publish": {
-          "description": "Whether to publish this package to its registry.",
-          "type": "boolean"
+          "description": "Deprecated: whether to publish this package to its registry. `true` reads as mode `local` and `false` as mode `none` of `publishing`. Setting both is an error. `repoplone settings migrate` rewrites it.",
+          "type": "boolean",
+          "deprecated": true
+        },
+        "publishing": {
+          "$ref": "#/$defs/publishing"
         },
         "primary": {
           "description": "Marks this package as the primary one of its family. At most one per family; the first in document order is primary when none is marked.",
@@ -373,34 +306,27 @@
         "python_versions": {
           "description": "Supported Python versions. Read from the package classifiers when unset.",
           "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "items": { "type": "string" }
         },
         "plone_versions": {
           "description": "Supported Plone versions. Read from the package classifiers when unset.",
           "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "items": { "type": "string" }
         }
       },
       "additionalProperties": false,
       "allOf": [
         {
+          "$comment": "publish and publishing say the same thing: set one of them.",
+          "not": { "required": ["publish", "publishing"] }
+        },
+        {
           "$comment": "Node packages carry no Python or Plone version keys.",
           "if": {
-            "required": [
-              "type"
-            ],
+            "required": ["type"],
             "properties": {
               "type": {
-                "enum": [
-                  "node-volto",
-                  "node-aurora",
-                  "node",
-                  "frontend"
-                ]
+                "enum": ["node-volto", "node-aurora", "node", "frontend"]
               }
             }
           },
@@ -415,17 +341,8 @@
         {
           "$comment": "Generic packages have no ecosystem: no base package, no Plone versions.",
           "if": {
-            "required": [
-              "type"
-            ],
-            "properties": {
-              "type": {
-                "enum": [
-                  "python",
-                  "node"
-                ]
-              }
-            }
+            "required": ["type"],
+            "properties": { "type": { "enum": ["python", "node"] } }
           },
           "then": {
             "properties": {
