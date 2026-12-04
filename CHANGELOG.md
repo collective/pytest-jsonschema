@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.3.0 (2026-12-04)
+
+
+### Breaking changes:
+
+- The `schema_validate_string` fixture now raises `ValueError` when the `file_type` is missing or unsupported, and `schema_validate_file` raises it when neither the `file_type` nor the file's extension maps to a supported format. They used to validate an empty document and usually pass. Tests that relied on the silent pass must pass a supported `file_type` explicitly. @ericof [#12](https://github.com/collective/pytest-jsonschema/issues/12)
+
 ## 1.2.0 (2026-12-03)
 
 
