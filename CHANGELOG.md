@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.3.1 (2026-12-04)
+
+
+### Bug fixes:
+
+- Refreshed the bundled `repository-v2` schema from repoplone's in-progress copy, so it accepts the `[package.publishing]` table (`mode` and an http(s) `index`). `publish` is marked deprecated, and a package may set `publish` or `publishing`, not both. @ericof [#29](https://github.com/collective/pytest-jsonschema/issues/29)
+
 ## 1.3.0 (2026-12-04)
 
 
