@@ -1574,7 +1574,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-release = [{ name = "repoplone", specifier = "==2.0.0a2" }]
+release = [{ name = "repoplone", specifier = "==2.0.0a3" }]
 test = [
     { name = "mypy", specifier = ">=1.15.0" },
     { name = "pytest-cov" },
@@ -1753,13 +1753,14 @@ wheels = [
 
 [[package]]
 name = "repoplone"
-version = "2.0.0a2"
+version = "2.0.0a3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dynaconf" },
     { name = "gitpython" },
     { name = "hatch" },
     { name = "hatchling" },
+    { name = "jsonschema" },
     { name = "mxdev", extra = ["uv"] },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -1770,9 +1771,9 @@ dependencies = [
     { name = "typer" },
     { name = "zest-pocompile" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f1/05/ddc3df73a76c166d7c716e266d464b10ca5afe958855d36aa468d2033131/repoplone-2.0.0a2.tar.gz", hash = "sha256:1f29914da71660d1224060e47b83ae95c55904fa767736edbfae108e6c982146", size = 4354517, upload-time = "2026-12-03T16:01:41.177Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/58/d4/451d7aaa749b4e90f5c451865b8069c6ff7edea1a5ba05ab1b65f68fe1ed/repoplone-2.0.0a3.tar.gz", hash = "sha256:e6acbc7b46aa6a2a829b41d2355c775a7a963ace2bc030ec114002787eb3b2bd", size = 4488606, upload-time = "2026-12-04T17:04:21.029Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cc/53/13060bf04eeb29bdb1689535983661ef1710d118d29e5a5ade836980a8c1/repoplone-2.0.0a2-py3-none-any.whl", hash = "sha256:d0ff6836d1d6d2132b793980de2bfc33cbd7614f414ba07de285992658211b60", size = 112935, upload-time = "2026-12-03T16:01:39.264Z" },
+    { url = "https://files.pythonhosted.org/packages/b8/53/4a2c60707d164e3cf75af9a0987b4852b6031a296fa5034f46b9d1fb6821/repoplone-2.0.0a3-py3-none-any.whl", hash = "sha256:21f336f2085cd449bc3965b0374f49098626646fc1f904e7a66c9016ba3f7bee", size = 129454, upload-time = "2026-12-04T17:04:19.505Z" },
 ]
 
 [[package]]

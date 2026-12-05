@@ -1,0 +1,1 @@
+Replaced the deprecated `publish = false` in `repository.toml` with a `[package.publishing]` table set to `mode = "trusted"`, and upgraded the release tooling to repoplone 2.0.0a3, which reads it. Releases are still uploaded only by the trusted publishing workflow. @ericof

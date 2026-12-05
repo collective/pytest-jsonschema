@@ -15,5 +15,7 @@ name = "pytest-jsonschema"
 path = "."
 code_path = "src/pytest_jsonschema"
 changelog = "CHANGELOG.md"
-publish = false
 towncrier.settings = "pyproject.toml"
+
+[package.publishing]
+mode = "trusted"
