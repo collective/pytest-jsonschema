@@ -1,0 +1,25 @@
+# A file sets `app` or `component`, not both: this one sets both.
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+
+[[app]]
+name = "backend"
+type = "python-plone"
+path = "backend"
+
+[[component]]
+name = "frontend"
+type = "node-volto"
+path = "frontend"
+
+[[package]]
+type = "python-plone"
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+components = ["backend"]

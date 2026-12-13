@@ -1,0 +1,18 @@
+# A media `type` is `image` or `video`: "audio" is an error.
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+
+[[package]]
+type = "python-plone"
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+
+[[package.media]]
+url = "https://www.acme.example.com/audio/welcome.mp3"
+type = "audio"

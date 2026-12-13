@@ -25,6 +25,14 @@ import pytest
         ["invalid/repository-v2-publishing-mode.toml", "repository-v2", False],
         ["invalid/repository-v2-publishing-index.toml", "repository-v2", False],
         ["invalid/repository-v2-publish-and-publishing.toml", "repository-v2", False],
+        ["valid/repository-v2-apps.toml", "repository-v2", True],
+        ["valid/repository-v2-components.toml", "repository-v2", True],
+        ["valid/repository-v2-listing.toml", "repository-v2", True],
+        ["invalid/repository-v2-app-and-component.toml", "repository-v2", False],
+        ["invalid/repository-v2-apps-and-components.toml", "repository-v2", False],
+        ["invalid/repository-v2-media-no-url.toml", "repository-v2", False],
+        ["invalid/repository-v2-media-type.toml", "repository-v2", False],
+        ["invalid/repository-v2-media-extra-key.toml", "repository-v2", False],
     ],
 )
 def test_schema_validate_file(
@@ -70,6 +78,24 @@ def test_schema_validate_file(
             "toml",
             False,
         ],
+        ["valid/repository-v2-apps.toml", "repository-v2", "toml", True],
+        ["valid/repository-v2-components.toml", "repository-v2", "toml", True],
+        ["valid/repository-v2-listing.toml", "repository-v2", "toml", True],
+        [
+            "invalid/repository-v2-app-and-component.toml",
+            "repository-v2",
+            "toml",
+            False,
+        ],
+        [
+            "invalid/repository-v2-apps-and-components.toml",
+            "repository-v2",
+            "toml",
+            False,
+        ],
+        ["invalid/repository-v2-media-no-url.toml", "repository-v2", "toml", False],
+        ["invalid/repository-v2-media-type.toml", "repository-v2", "toml", False],
+        ["invalid/repository-v2-media-extra-key.toml", "repository-v2", "toml", False],
     ],
 )
 def test_schema_validate_string(
@@ -115,6 +141,14 @@ def test_schema_validate_string(
         ["invalid/repository-v2-publishing-mode.toml", "repository-v2", False],
         ["invalid/repository-v2-publishing-index.toml", "repository-v2", False],
         ["invalid/repository-v2-publish-and-publishing.toml", "repository-v2", False],
+        ["valid/repository-v2-apps.toml", "repository-v2", True],
+        ["valid/repository-v2-components.toml", "repository-v2", True],
+        ["valid/repository-v2-listing.toml", "repository-v2", True],
+        ["invalid/repository-v2-app-and-component.toml", "repository-v2", False],
+        ["invalid/repository-v2-apps-and-components.toml", "repository-v2", False],
+        ["invalid/repository-v2-media-no-url.toml", "repository-v2", False],
+        ["invalid/repository-v2-media-type.toml", "repository-v2", False],
+        ["invalid/repository-v2-media-extra-key.toml", "repository-v2", False],
     ],
 )
 def test_schema_validate(pytester, resources_folder, base_path, schema_name, expected):

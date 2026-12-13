@@ -1,0 +1,35 @@
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+
+[[app]]
+name = "backend"
+type = "python-plone"
+path = "backend"
+
+[[app]]
+name = "frontend"
+type = "node-volto"
+path = "frontend"
+
+[[package]]
+type = "python-plone"
+primary = true
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+apps = ["backend"]
+publish = true
+
+[[package]]
+type = "node-volto"
+primary = true
+name = "@acme/volto-core"
+path = "frontend/packages/volto-core"
+changelog = "frontend/packages/volto-core/CHANGELOG.md"
+apps = ["frontend"]
+publishing = { mode = "none" }
