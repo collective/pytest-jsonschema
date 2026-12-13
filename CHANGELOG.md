@@ -8,6 +8,20 @@
 
 <!-- towncrier release notes start -->
 
+## 1.4.0 (2026-12-13)
+
+
+### New features:
+
+- The bundled `repository-v2` schema describes `[[app]]` tables and the `apps` key of a `[[package]]`, which replace `[[component]]` and `components`. The old names stay valid as deprecated aliases until repoplone 2.x is released, and a file that uses both the old and the new name is invalid. @ericof [#32](https://github.com/collective/pytest-jsonschema/issues/32)
+- The bundled `repository-v2` schema describes the optional listing metadata: `description`, `documentation_url` and `keywords` for `[repository]`, and `description`, `documentation_url`, `issues_url`, `keywords` and `media` (images and videos, each with a `url`, an optional `type` and an optional `caption`) for `[[package]]`. @ericof [#33](https://github.com/collective/pytest-jsonschema/issues/33)
+
+
+### Internal:
+
+- Added the listing metadata to `repository.toml`: `description`, `documentation_url` and `keywords` in the `[repository]` table. @ericof 
+- Replaced the deprecated `publish = false` in `repository.toml` with a `[package.publishing]` table set to `mode = "trusted"`, and upgraded the release tooling to repoplone 2.0.0a3, which reads it. Releases are still uploaded only by the trusted publishing workflow. @ericof 
+
 ## 1.3.1 (2026-12-04)
 
 
