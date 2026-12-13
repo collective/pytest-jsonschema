@@ -5,9 +5,12 @@ spec_version = "2"
 
 [repository]
 name = "pytest-jsonschema"
+description = "A pytest plugin to perform JSONSchema validations"
 changelog = "CHANGELOG.md"
 version = "version.txt"
 issues_url = "https://github.com/collective/pytest-jsonschema/issues"
+documentation_url = "https://github.com/collective/pytest-jsonschema#readme"
+keywords = ["pytest", "testing", "jsonschema"]
 
 [[package]]
 type = "python"
