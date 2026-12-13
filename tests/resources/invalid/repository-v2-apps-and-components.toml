@@ -1,0 +1,21 @@
+# A package sets `apps` or `components`, not both: this one sets both.
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+
+[[app]]
+name = "backend"
+type = "python-plone"
+path = "backend"
+
+[[package]]
+type = "python-plone"
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+apps = ["backend"]
+components = ["backend"]

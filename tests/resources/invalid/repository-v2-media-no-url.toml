@@ -1,0 +1,17 @@
+# A media item needs a `url`: this one only has a caption.
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+
+[[package]]
+type = "python-plone"
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+
+[[package.media]]
+caption = "The intranet dashboard."

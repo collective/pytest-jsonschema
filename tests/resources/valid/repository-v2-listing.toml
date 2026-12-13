@@ -1,0 +1,31 @@
+spec_version = "2"
+
+[repository]
+name = "acme-site"
+changelog = "CHANGELOG.md"
+version = "version.txt"
+description = "Tools for the Acme intranet."
+documentation_url = "https://docs.acme.example.com/"
+keywords = ["plone", "intranet"]
+
+[[package]]
+type = "python-plone"
+primary = true
+name = "acme.core"
+path = "backend"
+changelog = "backend/CHANGELOG.md"
+towncrier = { settings = "backend/pyproject.toml" }
+publish = true
+description = "Core add-on of the Acme intranet."
+documentation_url = "https://docs.acme.example.com/core/"
+issues_url = "https://github.com/acme/intranet/issues"
+keywords = ["plone", "intranet", "core"]
+
+[[package.media]]
+url = "https://www.acme.example.com/images/dashboard.png"
+caption = "The intranet dashboard."
+
+[[package.media]]
+url = "https://www.acme.example.com/videos/tour.mp4"
+type = "video"
+caption = "A tour of the intranet."
